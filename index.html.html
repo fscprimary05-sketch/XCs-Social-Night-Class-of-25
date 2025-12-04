@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Class of 25 – Year 13 Social Night & Graduation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #020617;
+      border-bottom: 1px solid #1f2937;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .nav-left {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #facc15;
+    }
+    .nav-logo {
+      width: 32px; height: 32px;
+      border-radius: 999px;
+      border: 2px solid #facc15;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: flex-end;
+    }
+    .nav-links a {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+    .nav-links a:hover {
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    main { padding-bottom: 2rem; }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    .section-header {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #facc15;
+    }
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      max-width: 320px;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1rem 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
+      .nav { flex-direction: column; align-items: flex-start; }
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .hero-title span {
+      display: block;
+      font-size: 0.75em;
+      color: #facc15;
+      letter-spacing: 0.22em;
+    }
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 0.9rem;
+      max-width: 32rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.8rem;
+    }
+    .hero-meta span {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: #020617;
+    }
+    .btn-primary, .btn-ghost {
+      border-radius: 999px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.83rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #facc15, #fb923c);
+      color: #111827;
+      font-weight: 600;
+    }
+    .btn-ghost {
+      background: #020617;
+      border-color: #1f2937;
+      color: #d1d5db;
+    }
+    .btn-ghost:hover {
+      border-color: #facc15;
+      color: #facc15;
+    }
+    .btn-upload {
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+      border: 1px solid #facc15;
+      background: #020617;
+      color: #facc15;
+      cursor: pointer;
+    }
+    .btn-upload:hover { background: #111827; }
+
+    .btn-tag {
+      border-radius: 999px;
+      border: 1px solid #facc15;
+      background: #020617;
+      color: #facc15;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.9rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .btn-tag:hover {
+      background: #111827;
+    }
+
+    .hero-photo-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #1f2937;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #020617;
+    }
+    .hero-photo-caption {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .card {
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.3rem;
+      font-size: 0.98rem;
+    }
+    .card-tag {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      padding: 0.1rem 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+    .card p { font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .upload-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .upload-hint { font-size: 0.75rem; color: #9ca3af; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+    @media (max-width: 800px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #111827;
+      background: #020617;
+      min-height: 80px;
+    }
+
+    .bts-grid, .messages-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
+      gap: 1rem;
+    }
+    @media (max-width: 900px) {
+      .bts-grid, .messages-grid { grid-template-columns: 1fr; }
+    }
+    .bts-video {
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .program {
+      border-radius: 18px;
+      border: 1px solid #1f2937;
+      padding: 1rem;
+      font-size: 0.8rem;
+    }
+    .program-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #1f2937;
+    }
+    .program-item:last-child { border-bottom: none; }
+    .program-time { color: #facc15; font-weight: 600; }
+    .program-title { font-weight: 600; }
+    .program-note { color: #9ca3af; }
+
+    .quote-card {
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #020617;
+      font-size: 0.9rem;
+    }
+    .quote-tag {
+      font-size: 0.75rem;
+      color: #facc15;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.3rem;
+    }
+    .quote-author { font-size: 0.8rem; color: #9ca3af; }
+
+    .message-form-card textarea,
+    .message-form-card input[type="text"] {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: #e5e7eb;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      resize: vertical;
+    }
+    .message-form-card textarea { min-height: 100px; }
+    .message-hint { font-size: 0.75rem; color: #9ca3af; margin-bottom: 0.4rem; }
+
+    .messages-list {
+      max-height: 320px;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.5rem;
+      padding-right: 0.2rem;
+      font-size: 0.8rem;
+    }
+    .message {
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      padding: 0.5rem 0.6rem;
+      background: #020617;
+    }
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+      color: #9ca3af;
+      font-size: 0.75rem;
+    }
+    .message-name { font-weight: 600; }
+    .message-time { font-size: 0.72rem; }
+
+    .thanks-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .thanks-list li::before {
+      content: "✦ ";
+      color: #facc15;
+    }
+
+    footer {
+      border-top: 1px solid #1f2937;
+      padding: 1.2rem 1rem 1.6rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    footer span { color: #facc15; }
+    .back-to-top {
+      display: inline-block;
+      margin-top: 0.4rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.78rem;
+    }
+  
+    /* Animations */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gallery hover effect */
+    .gallery-item img {
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-item img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Lightbox fullscreen viewer */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+    .lightbox.hidden {
+      display: none;
+    }
+    .lightbox-content {
+      max-width: min(90vw, 960px);
+      max-height: 90vh;
+      position: relative;
+    }
+    .lightbox-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -2.2rem;
+      right: 0;
+      border: none;
+      background: transparent;
+      color: #facc15;
+      font-size: 1.8rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* BTS carousel */
+    .carousel {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+    .carousel-window {
+      flex: 1;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 0.5rem;
+      padding-bottom: 0.2rem;
+    }
+    .carousel-track .gallery-item {
+      min-width: 220px;
+      scroll-snap-align: center;
+    }
+    .carousel-btn {
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      width: 2.1rem;
+      height: 2.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .carousel-btn:hover {
+      border-color: #facc15;
+      color: #facc15;
+    }
+
+    .thanks-counter-text {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-top: 0.15rem;
+    }
+
+  </style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="nav-logo">13</div>
+        <div>Class of 25 · Social Night</div>
+      </div>
+      <div class="nav-links">
+        <a href="#galleries">Photos</a>
+        <a href="#bts">Behind the Scenes</a>
+        <a href="#awards">Highlights</a>
+        <a href="#program">Program</a>
+        <a href="#quotes">Quotes</a>
+        <a href="#messages">Messages</a>
+        <a href="#thanks">Thanks</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 class="hero-title">
+        CLASS OF 25
+        <span>One last night. A thousand memories.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Tanoa Waterfront Hotel · 1 December 2025
+      </p>
+      <div class="hero-meta">
+        <span>📍 Venue: Tanoa Waterfront Hotel</span>
+        <span>📅 Date: 1 December 2025</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.8rem;">
+        <a href="#galleries" class="btn-primary">Open photo sections ▸</a>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('heroUpload').click()">
+          Upload main class photo
+        </button>
+      </div>
+      <p style="font-size:0.78rem;color:#9ca3af;">
+        Tip: set your official Year 13 group photo at the top, then scroll down to upload pictures into each gallery.
+      </p>
+    </div>
+    <div>
+      <div class="hero-photo-frame">
+        <img id="heroGroupImg" src="" alt="Year 13 Class Photo">
+      </div>
+      <div class="hero-photo-caption">
+        CLASS OF 25 · YEAR 13
+      </div>
+      <input type="file" id="heroUpload" accept="image/*" hidden>
+    </div>
+  </section>
+
+  <main>
+    <section class="fade-section" id="galleries">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Photos</div>
+          <div class="section-title">Upload your memories</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Food & Desserts <span class="card-tag">Food</span></h3>
+        <p>Buffet tables, plates, dessert close-ups.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('foodUpload').click()">Upload photos</button>
+          <span class="upload-hint">Add all your best food pics here.</span>
+        </div>
+        <input type="file" id="foodUpload" accept="image/*" multiple hidden>
+        <div id="foodGallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Dance Floor <span class="card-tag">Dance</span></h3>
+        <p>Dance circles, slow songs, DJ shots, lights.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('danceUpload').click()">Upload photos</button>
+          <span class="upload-hint">Dance floor and vibe photos.</span>
+        </div>
+        <input type="file" id="danceUpload" accept="image/*" multiple hidden>
+        <div id="danceGallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>With Friends <span class="card-tag">Friends</span></h3>
+        <p>Table groups, outside shots, selfies.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('friendsUpload').click()">Upload photos</button>
+          <span class="upload-hint">Classmates: upload your group photos here.</span>
+        </div>
+        <input type="file" id="friendsUpload" accept="image/*" multiple hidden>
+        <div id="friendsGallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Photobooth & Edits <span class="card-tag">Booth</span></h3>
+        <p>Props, funny poses, aesthetic edits.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('photoUpload').click()">Upload photos</button>
+          <span class="upload-hint">Upload photobooth and edited shots.</span>
+        </div>
+        <input type="file" id="photoUpload" accept="image/*" multiple hidden>
+        <div id="photoGallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Decorations <span class="card-tag">Deco</span></h3>
+        <p>Stage, entrance, balloon arches, table décor.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('decorUpload').click()">Upload photos</button>
+          <span class="upload-hint">Decoration and hall setup photos.</span>
+        </div>
+        <input type="file" id="decorUpload" accept="image/*" multiple hidden>
+        <div id="decorGallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Game Night <span class="card-tag">Games</span></h3>
+        <p>Games, challenges, winners and laughs.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('gameUpload').click()">Upload photos</button>
+          <span class="upload-hint">Game night and activities.</span>
+        </div>
+        <input type="file" id="gameUpload" accept="image/*" multiple hidden>
+        <div id="gameGallery" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="fade-section" id="bts">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Behind the scenes</div>
+          <div class="section-title">Before the night started</div>
+        </div>
+        <p class="section-subtitle">
+          Setup, rehearsals, outfit checks, and the “is everything ready?” moments.
+        </p>
+      </div>
+
+      <div class="bts-grid">
+        <div class="card">
+          <h3>Behind the Scenes Photos <span class="card-tag">Setup</span></h3>
+          <p>Decorating, sound checks, practice runs and candid prep shots.</p>
+          <div class="upload-row">
+            <button type="button" class="btn-upload" onclick="document.getElementById('btsUpload').click()">Upload photos</button>
+            <span class="upload-hint">Upload prep and rehearsal photos here.</span>
+          </div>
+          <input type="file" id="btsUpload" accept="image/*,video/*" multiple hidden>
+
+          <div class="carousel">
+            <button type="button" class="carousel-btn" data-carousel="btsGallery" data-dir="prev">‹</button>
+            <div class="carousel-window">
+              <div id="btsGallery" class="carousel-track"></div>
+            </div>
+            <button type="button" class="carousel-btn" data-carousel="btsGallery" data-dir="next">›</button>
+          </div>
+          <p class="upload-hint" style="margin-top:0.5rem;">Swipe or use the arrows to slide through behind-the-scenes photos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section" id="awards">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Highlights</div>
+          <div class="section-title">School Memories 2021–2025</div>
+        </div>
+        <p class="section-subtitle">
+          Extra spotlight for the outfits and moments everyone loved.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>School Memories 2021–2025 <span class="card-tag">Memories</span></h3>
+        <p>Moments from 2021–2025: classrooms, sports, study sessions, laughs and everything in between.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('bestOutfitUpload').click()">Upload photos</button>
+          <span class="upload-hint">Upload your school memories from 2021–2025.</span>
+        </div>
+        <input type="file" id="bestOutfitUpload" accept="image/*" multiple hidden>
+        <div id="bestOutfitGallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Edits Gallery <span class="card-tag">Edits</span></h3>
+        <p>Aesthetic edits, collages, reels covers and creative remixes from the night.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('editsUpload').click()">Upload edits</button>
+          <span class="upload-hint">Once uploaded, edits cannot be removed from this gallery.</span>
+        </div>
+        <input type="file" id="editsUpload" accept="image/*" multiple hidden>
+        <div id="editsGallery" class="gallery-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Best Part of the Day <span class="card-tag">Moment</span></h3>
+        <p>Use this for the moment most students chose as their favourite.</p>
+        <div class="upload-row">
+          <button type="button" class="btn-upload" onclick="document.getElementById('bestMomentUpload').click()">Upload photos</button>
+          <span class="upload-hint">Photos of that favourite moment.</span>
+        </div>
+        <input type="file" id="bestMomentUpload" accept="image/*" multiple hidden>
+        <div id="bestMomentGallery" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="fade-section" id="program">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Formal program</div>
+          <div class="section-title">How the night unfolded</div>
+        </div>
+        <p class="section-subtitle"></p>
+      </div>
+
+      <div class="program">
+        <div class="program-item">
+          <div>
+            <div class="program-title">Arrival & Photobooth Opens</div>
+            <div class="program-note">Students arrive, check in and start taking photos.</div>
+          </div>
+        </div>
+        <div class="program-item">
+          <div>
+            <div class="program-title">Welcome & Opening Prayer</div>
+            <div class="program-note">MC welcome, opening prayer and formal opening.</div>
+          </div>
+        </div>
+        <div class="program-item">
+          <div>
+            <div class="program-title">Chief Guest Speech</div>
+            <div class="program-note">Address from the chief guest to the Class of 25.</div>
+          </div>
+        </div>
+        <div class="program-item">
+          <div>
+            <div class="program-title">Students’ Speeches</div>
+            <div class="program-note">Reflections and memories from student speakers.</div>
+          </div>
+        </div>
+        <div class="program-item">
+          <div>
+            <div class="program-title">Awards Presentation</div>
+            <div class="program-note">Presentation of awards and acknowledgements.</div>
+          </div>
+        </div>
+        <div class="program-item">
+          <div>
+            <div class="program-title">Dinner</div>
+            <div class="program-note">Buffet dinner and time to catch up with friends.</div>
+          </div>
+        </div>
+        <div class="program-item">
+          <div>
+            <div class="program-title">Dance</div>
+            <div class="program-note">Dance floor opens – stay low, get low!</div>
+          </div>
+        </div>
+        <div class="program-item">
+          <div>
+            <div class="program-title">Closing</div>
+            <div class="program-note">Final words, goodbyes and end of the night.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section" id="quotes">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Words that stayed</div>
+          <div class="section-title">Quotes & appreciation</div>
+        </div>
+        <p class="section-subtitle"></p>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-tag">Quote · Sgt. Tavaga</div>
+        <p>
+          “Stay Low, Get Low!”
+        </p>
+        <p class="quote-author">— Sgt Tavaga</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Appreciation</h3>
+            <p class="thanks-counter-text"><span id="thanksCount">0</span> thanks so far</p>
+          </div>
+          <button id="thanksBtn" class="btn-tag">THANK YOU</button>
+        </div>
+        <p>
+          Appreciating the hardwork and dedication of the patrols and officials, photographers, décor team, sound system, and a big thank you to the Class of 25 for making the night unforgettable.
+        </p>
+      </div>
+    </section>
+
+    <section class="fade-section" id="messages">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Messages</div>
+          <div class="section-title">Last words to the Class of 25</div>
+        </div>
+        <p class="section-subtitle">
+          A wall of final messages – advice, memories, inside jokes and thank yous.
+          Last words: “DO YOUR BEST AND LEAVE THE REST TO GOD!”
+        </p>
+      </div>
+
+      <div class="messages-grid">
+        <div class="card message-form-card">
+          <h3>Drop your message <span class="card-tag">For memory</span></h3>
+          <p class="message-hint">
+            Write a short note to your classmates. You can sign your name or leave it as “Anonymous”.
+          </p>
+          <input type="text" id="messageName" placeholder="Your name (optional)">
+          <textarea id="messageText" placeholder="Your message to Class of 25..."></textarea>
+          <button type="button" class="btn-primary" id="postMessageBtn">Post message</button>
+          <p class="message-hint" style="margin-top:0.4rem;">
+            YOU&apos;LL BE REMEMBERED!
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Messages board <span class="card-tag">Memories</span></h3>
+          <div id="messagesList" class="messages-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fade-section" id="thanks">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Special thanks</div>
+          <div class="section-title">The people behind the night</div>
+        </div>
+        <p class="section-subtitle"></p>
+      </div>
+
+      <div class="card">
+        <h3>Special thanks to: <span class="card-tag">Credits</span></h3>
+        <ul class="thanks-list">
+          <li>Maria (Host)</li>
+          <li>Selai</li>
+          <li>Arnav</li>
+          <li>Gavin</li>
+          <li>Saakshi</li>
+          <li>Uzair</li>
+          <li>Pranshu</li>
+          <li>Clay</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Media Team <span class="card-tag">Made by</span></h3>
+        <ul class="thanks-list">
+          <li>Photography by Chana, Selai, and all the students who took photos</li>
+          <li>Sound system: Rishab</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-content">
+      <button class="lightbox-close" type="button">&times;</button>
+      <img id="lightboxImg" src="" alt="Expanded gallery image">
+    </div>
+  </div>
+
+  <footer>
+    <div>For the <span>Class of 25</span> — may you always remember this night.</div>
+    <div style="margin-top:0.3rem;">Published by Vee Chandra · 2025</div>
+    <a href="#top" class="back-to-top">Back to top ↑</a>
+  </footer>
+</div>
+
+<script>
+  const API_BASE = window.location.origin;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setupHeroUpload();
+    setupGalleries();
+    setupMessageWall();
+    setupThanksCounter();
+    setupLightbox();
+    setupBtsCarousel();
+    setupFadeIn();
+  });
+
+  // ---------- HERO UPLOAD (browser-only) ----------
+  function setupHeroUpload() {
+    const heroInput = document.getElementById('heroUpload');
+    const heroImg = document.getElementById('heroGroupImg');
+    if (!heroInput || !heroImg) return;
+    heroInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        heroImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ---------- MESSAGES (BACKEND) ----------
+  async function setupMessageWall() {
+    const list = document.getElementById('messagesList');
+    const nameInput = document.getElementById('messageName');
+    const textInput = document.getElementById('messageText');
+    const btn = document.getElementById('postMessageBtn');
+    if (!list || !nameInput || !textInput || !btn) return;
+
+    async function loadMessages() {
+      list.innerHTML = '<div class="message"><div class="message-text">Loading messages...</div></div>';
+      try {
+        const res = await fetch(API_BASE + '/api/messages');
+        const data = await res.json();
+        renderMessages(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error('Error loading messages', err);
+        list.innerHTML = '<div class="message"><div class="message-text">Could not load messages.</div></div>';
+      }
+    }
+
+    function renderMessages(messages) {
+      list.innerHTML = '';
+      if (!messages.length) {
+        const empty = document.createElement('div');
+        empty.className = 'message';
+        empty.innerHTML = '<div class="message-text">No messages yet. Be the first to write something for Class of 25 ✨</div>';
+        list.appendChild(empty);
+        return;
+      }
+      messages.forEach(msg => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'message';
+
+        const header = document.createElement('div');
+        header.className = 'message-header';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'message-name';
+        nameSpan.textContent = msg.name || 'Anonymous';
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'message-time';
+        let timeText = '';
+        if (msg.time) {
+          try {
+            timeText = new Date(msg.time).toLocaleString();
+          } catch {
+            timeText = msg.time;
+          }
+        }
+        timeSpan.textContent = timeText;
+
+        header.appendChild(nameSpan);
+        header.appendChild(timeSpan);
+
+        const textDiv = document.createElement('div');
+        textDiv.className = 'message-text';
+        textDiv.textContent = msg.text || '';
+
+        wrapper.appendChild(header);
+        wrapper.appendChild(textDiv);
+        list.appendChild(wrapper);
+      });
+    }
+
+    btn.addEventListener('click', async () => {
+      const name = (nameInput.value || '').trim() || 'Anonymous';
+      const text = (textInput.value || '').trim();
+      if (!text) {
+        alert('Please write a message before posting.');
+        return;
+      }
+      if (text.length > 500) {
+        alert('Please keep your message under 500 characters.');
+        return;
+      }
+      try {
+        const res = await fetch(API_BASE + '/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, text })
+        });
+        if (!res.ok) throw new Error('Failed to save');
+        const saved = await res.json();
+        // reload entire list to keep order consistent
+        await loadMessages();
+        textInput.value = '';
+      } catch (err) {
+        console.error('Error posting message', err);
+        alert('Sorry, there was a problem saving your message.');
+      }
+    });
+
+    loadMessages();
+  }
+
+  // ---------- GALLERIES (BACKEND PHOTOS) ----------
+  const galleryConfig = [
+    { inputId: 'foodUpload',        galleryId: 'foodGallery',        category: 'food' },
+    { inputId: 'danceUpload',       galleryId: 'danceGallery',       category: 'dance' },
+    { inputId: 'friendsUpload',     galleryId: 'friendsGallery',     category: 'friends' },
+    { inputId: 'photoUpload',       galleryId: 'photoGallery',       category: 'photobooth' },
+    { inputId: 'decorUpload',       galleryId: 'decorGallery',       category: 'decor' },
+    { inputId: 'gameUpload',        galleryId: 'gameGallery',        category: 'games' },
+    { inputId: 'btsUpload',         galleryId: 'btsGallery',         category: 'bts' },
+    { inputId: 'bestOutfitUpload',  galleryId: 'bestOutfitGallery',  category: 'schoolMemories' },
+    { inputId: 'bestMomentUpload',  galleryId: 'bestMomentGallery',  category: 'bestMoment' },
+    { inputId: 'editsUpload',       galleryId: 'editsGallery',       category: 'edits' }
+  ];
+
+  function setupGalleries() {
+    galleryConfig.forEach(cfg => {
+      loadGallery(cfg);
+      setupImageUploader(cfg);
+    });
+  }
+
+  async function loadGallery({ galleryId, category }) {
+    const gallery = document.getElementById(galleryId);
+    if (!gallery) return;
+    gallery.innerHTML = '';
+    try {
+      const res = await fetch(`${API_BASE}/api/photos?category=${encodeURIComponent(category)}`);
+      const data = await res.json();
+      const items = Array.isArray(data) ? data : [];
+      items.forEach(item => {
+        const url = typeof item === 'string' ? item : item.url;
+        if (!url) return;
+        addImageToGallery(galleryId, API_BASE + url, category, false);
+      });
+    } catch (err) {
+      console.error('Error loading photos for', category, err);
+    }
+  }
+
+  function setupImageUploader({ inputId, galleryId, category }) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    input.addEventListener('change', async () => {
+      const files = Array.from(input.files || []);
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) continue;
+        const formData = new FormData();
+        formData.append('photo', file);
+        formData.append('category', category);
+        try {
+          const res = await fetch(API_BASE + '/api/photos', {
+            method: 'POST',
+            body: formData
+          });
+          if (!res.ok) throw new Error('Upload failed');
+          const data = await res.json();
+          const url = API_BASE + (data.url || '');
+          addImageToGallery(galleryId, url, category, true);
+        } catch (err) {
+          console.error('Error uploading photo', err);
+          alert('There was a problem uploading one of your photos.');
+        }
+      }
+      input.value = '';
+    });
+  }
+
+  function addImageToGallery(galleryId, url, category, highlightNew) {
+    const gallery = document.getElementById(galleryId);
+    if (!gallery) return;
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    if (highlightNew) {
+      div.style.outline = '2px solid #facc15';
+      setTimeout(() => { div.style.outline = 'none'; }, 1500);
+    }
+
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = category + ' photo';
+
+    if (galleryId === 'editsGallery') {
+      // make edits easy to download
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'edit.jpg';
+      a.title = 'Click to download this edit';
+      a.appendChild(img);
+      div.appendChild(a);
+    } else {
+      div.appendChild(img);
+    }
+
+    gallery.appendChild(div);
+  }
+
+  // ---------- THANK YOU COUNTER (BACKEND + device lock) ----------
+  async function setupThanksCounter() {
+    const btn = document.getElementById('thanksBtn');
+    const countEl = document.getElementById('thanksCount');
+    if (!btn || !countEl) return;
+
+    const VOTED_KEY = 'classOf25ThanksVoted';
+
+    try {
+      const res = await fetch(API_BASE + '/api/thanks');
+      const data = await res.json();
+      if (typeof data.count === 'number') {
+        countEl.textContent = data.count;
+      }
+    } catch (err) {
+      console.error('Error loading thanks count', err);
+    }
+
+    let alreadyVoted = false;
+    try {
+      alreadyVoted = localStorage.getItem(VOTED_KEY) === '1';
+    } catch (e) {}
+
+    if (alreadyVoted) {
+      btn.textContent = 'THANKED ✔';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      btn.style.cursor = 'default';
+    }
+
+    btn.addEventListener('click', async () => {
+      if (alreadyVoted) return;
+      try {
+        const res = await fetch(API_BASE + '/api/thanks', { method: 'POST' });
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          countEl.textContent = data.count;
+        }
+        alreadyVoted = true;
+        try { localStorage.setItem(VOTED_KEY, '1'); } catch (e) {}
+        btn.textContent = 'THANKED ✔';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        btn.style.cursor = 'default';
+      } catch (err) {
+        console.error('Error incrementing thanks', err);
+        alert('Could not send your thanks, please try again.');
+      }
+    });
+  }
+
+  // ---------- LIGHTBOX ----------
+  function setupLightbox() {
+    const lightboxEl = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.querySelector('.lightbox-close');
+    if (!lightboxEl || !lightboxImg || !closeBtn) return;
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightboxEl.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.add('hidden');
+      lightboxImg.src = '';
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightboxEl.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+
+    const galleries = ['foodGallery','danceGallery','friendsGallery','photoGallery','decorGallery','gameGallery','btsGallery','bestOutfitGallery','bestMomentGallery','editsGallery'];
+    galleries.forEach(id => {
+      const container = document.getElementById(id);
+      if (!container) return;
+      container.addEventListener('click', (e) => {
+        const img = e.target.closest('img');
+        if (!img) return;
+        openLightbox(img.src, img.alt);
+      });
+    });
+
+    const heroImg = document.getElementById('heroGroupImg');
+    if (heroImg) {
+      heroImg.style.cursor = 'zoom-in';
+      heroImg.addEventListener('click', () => openLightbox(heroImg.src, heroImg.alt));
+    }
+  }
+
+  // ---------- BTS CAROUSEL ----------
+  function setupBtsCarousel() {
+    const track = document.getElementById('btsGallery');
+    if (!track) return;
+    const carousel = track.closest('.carousel');
+    if (!carousel) return;
+    const windowEl = carousel.querySelector('.carousel-window');
+    const buttons = carousel.querySelectorAll('.carousel-btn');
+    buttons.forEach(btn => {
+      const dir = btn.getAttribute('data-dir');
+      btn.addEventListener('click', () => {
+        if (!windowEl) return;
+        const amount = windowEl.clientWidth * 0.9;
+        const delta = dir === 'next' ? amount : -amount;
+        windowEl.scrollBy({ left: delta, behavior: 'smooth' });
+      });
+    });
+  }
+
+  // ---------- FADE-IN ----------
+  function setupFadeIn() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-section').forEach(sec => observer.observe(sec));
+  }
+</script>
+</body>
+</html>
